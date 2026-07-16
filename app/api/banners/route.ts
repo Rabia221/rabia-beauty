@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{connectDB}from"@/lib/database/mongodb";import{Banner}from"@/models/Banner";export async function GET(){await connectDB();return NextResponse.json(await Banner.find().sort({order:1}).lean())}export async function POST(req:Request){await connectDB();return NextResponse.json(await Banner.create(await req.json()),{status:201})}

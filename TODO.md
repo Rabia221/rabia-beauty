@@ -1,0 +1,3 @@
+- [ ] Add responsive “Meet your everyday icons” category images from public/images/banners/\* into app/(store)/page.tsx
+- [ ] Ensure Face/Lips/Eyes labels stay fixed and links go to /shop?category=...
+- [x] Verify build (next build) and dev page rendering

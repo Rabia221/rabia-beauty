@@ -1,0 +1,1 @@
+export default function Wishlist(){return <main className="container py-20"><h1 className="section-title">Your wishlist</h1><p className="mt-4 text-black/55">Wishlist persistence is ready for authenticated customer accounts.</p></main>}

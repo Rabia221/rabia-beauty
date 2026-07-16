@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{connectDB}from"@/lib/database/mongodb";import{Order}from"@/models/Order";export async function GET(){await connectDB();return NextResponse.json(await Order.find().sort({createdAt:-1}).lean())}

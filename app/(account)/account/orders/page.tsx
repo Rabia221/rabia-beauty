@@ -1,0 +1,8 @@
+import OrderResponse from "@/components/account/OrderResponse";
+import { connectDB } from "@/lib/database/mongodb";
+import { Order } from "@/models/Order";
+export default async function AccountOrdersPage() {
+  let orders: any[] = [];
+  try { await connectDB(); orders = JSON.parse(JSON.stringify(await Order.find().sort({ createdAt: -1 }).limit(30).lean())); } catch {}
+  return <main className="container py-12"><div className="mb-8"><p className="eyebrow">My account</p><h1 className="section-title">Your orders</h1><p className="mt-2 text-black/55">Track every purchase and respond to order status confirmations.</p></div><div className="grid gap-5">{orders.map((order) => <article key={order._id} className="rounded-3xl border bg-white p-6 shadow-sm"><div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p className="text-xs uppercase tracking-[.2em] text-black/40">{order.orderNumber}</p><h2 className="mt-1 text-xl font-semibold capitalize">{order.status}</h2><p className="mt-1 text-sm text-black/50">Rs. {(order.total || 0).toLocaleString()} · {order.paymentMethod}</p></div>{order.statusApproval?.requestedStatus && order.statusApproval?.response === "pending" ? <div className="rounded-2xl bg-[#fff4f6] p-4"><p className="mb-3 text-sm"><b>Rabia Beauty requests:</b> change status to <span className="capitalize">{order.statusApproval.requestedStatus}</span>.</p><OrderResponse orderId={order._id}/></div> : <span className="admin-badge admin-badge-success capitalize">{order.statusApproval?.response || "No action required"}</span>}</div></article>)}{!orders.length ? <div className="rounded-3xl border bg-white p-10 text-center text-black/45">No orders found yet.</div> : null}</div></main>;
+}

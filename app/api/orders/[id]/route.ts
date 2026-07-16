@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{connectDB}from"@/lib/database/mongodb";import{Order}from"@/models/Order";export async function PUT(req:Request,{params}:{params:Promise<{id:string}>}){await connectDB();const{id}=await params;return NextResponse.json(await Order.findByIdAndUpdate(id,await req.json(),{new:true,runValidators:true}))}

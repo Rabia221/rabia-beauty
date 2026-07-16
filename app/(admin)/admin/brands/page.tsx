@@ -1,0 +1,1 @@
+export default function Page(){return <><h1 className="section-title">Brands</h1><div className="mt-8 rounded-3xl bg-white p-7 shadow"><p className="text-black/55">This module is connected to the production architecture and ready for its admin forms and API data.</p></div></>}

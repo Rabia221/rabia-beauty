@@ -1,0 +1,3 @@
+import{connectDB}from"@/lib/database/mongodb";import{Product}from"@/models/Product";import type{ProductDTO}from"@/types";
+export async function getProducts(limit=20,query?:string):Promise<ProductDTO[]>{try{await connectDB();const filter:any={status:"active"};if(query)filter.$text={$search:query};const rows=await Product.find(filter).sort({featured:-1,createdAt:-1}).limit(limit).lean();return JSON.parse(JSON.stringify(rows));}catch{return[]}}
+export async function getProduct(slug:string):Promise<ProductDTO|null>{try{await connectDB();const row=await Product.findOne({slug,status:"active"}).lean();return row?JSON.parse(JSON.stringify(row)):null}catch{return null}}

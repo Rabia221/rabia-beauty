@@ -19,6 +19,17 @@ export default function Header() {
   useEffect(() => setMounted(true), []);
   const count = useCart((s) => s.items.reduce((total, item) => total + item.quantity, 0));
 
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <>
       <div className="announcement"><div className="announcement-track"><span>NEW DROP · VELVET LIP CLOUD</span><span>FREE DELIVERY ABOVE RS. 5,000</span><span>CASH ON DELIVERY ACROSS PAKISTAN</span><span>NEW DROP · VELVET LIP CLOUD</span></div></div>
@@ -33,7 +44,7 @@ export default function Header() {
             <Link href="/cart" className="header-icon relative" aria-label="Cart"><ShoppingBag size={20}/>{mounted && count > 0 && <span className="cart-count">{count}</span>}</Link>
           </div>
         </div>
-        <nav className="desktop-nav hidden lg:flex">
+        <nav className={`desktop-nav hidden lg:flex`}>
           <Link href="/shop?sort=newest">New Drop</Link>
           {menus.map((menu) => (
             <div key={menu.name} className="mega-trigger">

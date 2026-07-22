@@ -1,0 +1,38 @@
+import "server-only";
+
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+
+export type BrandImageOption = {
+  src: string;
+  label: string;
+  filename: string;
+};
+
+const ALLOWED_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]);
+
+function labelFromFilename(filename: string) {
+  return path
+    .basename(filename, path.extname(filename))
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+export async function getBrandImageLibrary(): Promise<BrandImageOption[]> {
+  const directory = path.join(process.cwd(), "public", "images", "brands");
+
+  try {
+    const files = await readdir(directory, { withFileTypes: true });
+
+    return files
+      .filter((file) => file.isFile() && ALLOWED_EXTENSIONS.has(path.extname(file.name).toLowerCase()))
+      .map((file) => ({
+        filename: file.name,
+        src: `/images/brands/${file.name}`,
+        label: labelFromFilename(file.name),
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+  } catch {
+    return [];
+  }
+}
